@@ -1,0 +1,16 @@
+ORBITFALL 3D  /  Version 1.0
+Copyright © 2026 Micky
+
+This license covers the original material included in the full download and the free three-model sampler. It grants rights only to the files included in the edition you obtained.
+
+You may use and modify the supplied models in personal and commercial projects, including games, applications, films, illustrations and renders. You may distribute these finished projects with the models integrated into them.
+
+If you obtained the full source edition, you may study, modify and integrate its code into your own personal and commercial projects. You may distribute your own finished applications and games containing the modified code.
+
+You may not sell, share or republish the source package or the models as standalone files, templates, model libraries or asset packs, including modified versions. You may not repackage the original sandbox for resale. You may keep private backup copies. Credit to Micky is appreciated and optional.
+
+The browser-playable edition grants permission to play the sandbox. Access to that edition alone does not grant reuse rights to the original code or assets.
+
+Micky retains ownership of the original material. The material is supplied as is, without warranty. Third-party software is governed by its own license. See THIRD_PARTY.txt in editions that include the browser runtime.
+
+For other permissions, contact apinglv@qq.com.

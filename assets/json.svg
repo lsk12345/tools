@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 148" width="360" height="148">
+<g transform="translate(97 24) rotate(-6)">
+<rect x="4" y="4" width="119" height="82" fill="#171b2d" rx="7" stroke="#171b2d" stroke-width="2"/>
+<rect x="0" y="0" width="119" height="82" fill="#fffef7" rx="7" stroke="#171b2d" stroke-width="2"/>
+<text x="12" y="52" font-size="38" fill="#374df4" font-weight="700" font-family="monospace" text-anchor="start">{x}</text>
+</g>
+<g transform="translate(184 45) rotate(6)">
+<rect x="4" y="4" width="82" height="69" fill="#171b2d" rx="7" stroke="#171b2d" stroke-width="2"/>
+<rect x="0" y="0" width="82" height="69" fill="#bbf779" rx="7" stroke="#171b2d" stroke-width="2"/>
+<path d="M22 33l13 14 27-29" fill="none" stroke="#171b2d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(253 25) scale(0.58)"><path d="M0 -22 Q2 -3 18 0 Q2 2 0 22 Q-2 2 -18 0 Q-2 -3 0 -22Z" fill="#ff8a53" stroke="#171b2d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</svg>

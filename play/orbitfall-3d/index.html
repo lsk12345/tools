@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#040c18">
+<title>ORBITFALL 3D — Space Station Decompression &amp; Debris Physics + 16 .GLB</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="orbit" aria-label="Orbital physics sandbox" tabindex="0"></canvas>
+<canvas id="overlay"></canvas>
+<div id="hud">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 54 46" aria-hidden="true">
+        <path fill="currentColor" d="M7 26A20 20 0 0 1 44 12L37.5 16A13 13 0 0 0 14 22Z M10 34L17 30A13 13 0 0 0 40 24L47 20A20 20 0 0 1 10 34Z"/>
+        <path fill="#51e5ff" d="M15 21Q-3 34 9 29Q26 23 44 10Q52 4 38 8Q61 -1 50 11Q34 25 10 33Q-10 39 15 21Z"/>
+        <circle cx="45" cy="11" r="3.6" fill="#fff"/>
+      </svg>
+      <b>ORBITFALL</b><em>3D</em>
+    </div>
+    <nav aria-label="Game mode">
+      <button data-mode="0" class="active" title="Free orbital sandbox"><i data-icon="cube"></i>Sandbox</button>
+      <button data-mode="1" title="Deorbit demolition contracts"><i data-icon="target"></i>Contracts</button>
+      <button data-mode="2" title="Kessler defense"><i data-icon="shield"></i>Defense</button>
+    </nav>
+    <aside>
+      <button id="sound" title="Toggle sound (M)" aria-label="Sound"><i data-icon="speaker"></i></button>
+      <button id="help" title="Flight manual (?)" aria-label="Help"><i data-icon="info"></i></button>
+      <button id="full" title="Fullscreen (F)" aria-label="Fullscreen"><i data-icon="full"></i></button>
+    </aside>
+  </header>
+  <section id="telemetry">
+    <div id="status"><span>Station integrity</span><strong id="percent">100%</strong></div>
+    <div id="segments"><div></div></div>
+    <div class="numbers"><span><i data-icon="shard"></i> Debris <strong id="debris">0</strong></span><span><i data-icon="speed"></i> <strong id="speed">1.00×</strong></span></div>
+  </section>
+  <section id="goal" hidden><b></b><div></div></section>
+  <div id="callout" role="status" hidden></div>
+  <footer>
+    <div class="keys">
+      <button data-key="t"><kbd>T</kbd><i data-icon="clock"></i>Bullet time</button>
+      <button data-key="v"><kbd>V</kbd><i data-icon="nodes"></i>Vectors</button>
+    </div>
+    <div id="arsenal">
+      <div id="actions"><span><i data-icon="click"></i> Click to fire</span><s></s><span><i data-icon="drag"></i> Drag to orbit</span><s></s><span><i data-icon="wheel"></i> Scroll to zoom</span></div>
+      <div id="tools" aria-label="Firing system">
+        <button data-tool="0" class="active" title="Hyper-velocity micrometeoroid swarm"><kbd>1</kbd><svg viewBox="0 0 104 46" aria-hidden="true">
+          <g class="trail"><path d="M4 30L43 14 M18 39L59 22 M39 37L73 22 M5 38L30 27 M33 15L53 7 M66 36L85 28"/></g>
+          <g class="steel">
+            <path d="M26 29L35 22 47 21 44 27 33 33 27 33ZM54 16L64 9 76 8 69 15 56 20ZM59 30L70 22 85 20 77 27 64 33ZM42 39L53 33 59 34 56 38 43 42ZM36 15L43 10 50 9 47 14 38 17Z"/>
+            <path class="shine" d="M34 24L45 21 39 26 31 30ZM67 23L82 20 75 24 65 29ZM61 12L73 8 68 12 57 16Z"/>
+          </g>
+          <g class="accent"><path d="M22 35L26 30 30 34ZM50 21L54 16 56 20ZM56 34L60 29 63 33Z"/><circle cx="84" cy="9" r="1.3"/><circle cx="85" cy="32" r="1.4"/><circle cx="47" cy="24" r="1.1"/></g>
+        </svg><span>Micro swarm</span></button>
+        <button data-tool="1" title="Magnetic railgun slug"><kbd>2</kbd><svg viewBox="0 0 104 46" aria-hidden="true">
+          <g class="trail"><path d="M2 39L38 28 M13 42L51 31 M16 27L39 21 M27 41L40 37"/></g>
+          <g transform="translate(55 23) rotate(-20)">
+            <path class="steel" d="M-29 -5L12 -5 30 0 12 5 -29 5Z"/><path class="shine" d="M-26 -4H12L24 -1H-26Z"/>
+            <path class="dark" d="M-30 -6H-21V6H-30ZM-16 -5H-12V5H-16ZM10 -5H13V5H10Z"/>
+            <path class="accent" d="M-23 -6H-20V6H-23ZM-10 -5H-7V5H-10ZM-3 -5H0V5H-3Z"/>
+            <path class="shine" d="M-32 -4H-29V4H-32Z"/>
+          </g>
+        </svg><span>Railgun</span></button>
+        <button data-tool="2" title="Breaching limpet thruster mine"><kbd>3</kbd><svg viewBox="0 0 104 46" aria-hidden="true">
+          <g transform="translate(54 24) rotate(-15)">
+            <path class="steel" d="M-12 -6L-20 -13 -25 -11 -28 -4 -23 -6 -17 1 -23 12 -18 16 -13 10 -14 6 15 6 20 15 26 14 25 7 19 1 23 -6 30 -4 25 -12 18 -13 12 -6Z"/>
+            <path class="dark" d="M-17 -4L-9 -13H9L17 -4V6L9 13H-9L-17 6Z"/><path class="steel" d="M-16 -6L-7 -15H8L16 -6V3L8 10H-8L-16 3Z"/>
+            <ellipse cy="-3" rx="11" ry="9" class="dark"/><ellipse cy="-3" rx="7" ry="5.8" class="accent"/><ellipse cy="-3" rx="3.5" ry="2.6" class="shine"/>
+            <path class="accent" d="M-14 7L-10 10V13L-14 10ZM-4 10H4V14H-4ZM14 7L10 10V13L14 10Z"/>
+          </g>
+        </svg><span>Thrust mine</span></button>
+        <button data-tool="3" title="Rogue asteroid herd"><kbd>4</kbd><svg viewBox="0 0 104 46" aria-hidden="true">
+          <path class="steel" d="M35 15L47 5 60 7 72 16 71 28 59 39 44 36 32 27ZM19 29L24 23 29 28 25 35 19 33ZM70 7L77 6 82 11 78 16 72 14ZM78 31L84 27 88 32 84 38 77 36Z"/>
+          <path class="dark" d="M33 27L45 26 52 33 60 31 67 20 72 16 71 28 59 39 44 36ZM47 13L55 11 59 19 53 23 45 20Z"/>
+          <path class="shine" d="M35 16L47 5 59 8 46 12 39 21ZM71 7L78 6 80 9 73 11Z"/>
+          <path class="accent" d="M42 33L49 35 53 31 60 30 54 33 50 38ZM64 15L68 20 64 26 66 20Z"/>
+          <circle class="steel" cx="29" cy="11" r="2.3"/><circle class="accent" cx="71" cy="38" r="1.8"/>
+        </svg><span>Asteroids</span></button>
+      </div>
+    </div>
+    <div class="keys">
+      <button data-key="l"><kbd>L</kbd><i data-icon="moon"></i><span>Eclipse</span></button>
+      <button data-key="r"><kbd>R</kbd><i data-icon="reset"></i>Rebuild</button>
+    </div>
+  </footer>
+</div>
+<dialog id="manual">
+  <button class="close" aria-label="Close">×</button>
+  <small>ORBITFALL 3D &nbsp; / &nbsp; FLIGHT MANUAL</small>
+  <h2>Station operations</h2>
+  <p>Click or tap a module to fire. Drag to orbit the yard. Scroll or pinch to zoom. Double-click empty space or press Home to reset the camera.</p>
+  <div class="modes">
+    <p><b>Sandbox</b> Puncture a habitat to vent gas. Try a mine on a service truss, then switch on vectors and bullet time.</p>
+    <p><b>Contracts</b> Hit both orange reactor markers. Retro thrust lowers their perigee. Get below 100 km in as few shots as possible. Time skips to burn-up.</p>
+    <p><b>Defense</b> Intercept three waves of marked asteroids. Losing three habitat segments ends the run. A direct intercept absorbs the slug. Watch your backstop on misses.</p>
+  </div>
+  <p class="shortcuts">1–4 &nbsp; Select tool &nbsp; · &nbsp; T &nbsp; Bullet time &nbsp; · &nbsp; V &nbsp; Vectors<br>L &nbsp; Lighting &nbsp; · &nbsp; R &nbsp; Rebuild &nbsp; · &nbsp; M &nbsp; Audio &nbsp; · &nbsp; F &nbsp; Fullscreen</p>
+  <button class="resume">Resume</button>
+</dialog>
+<dialog id="report"><small>ORBITFALL 3D &nbsp; / &nbsp; MISSION REPORT</small><h2></h2><p></p><button class="resume">Fly again</button><button class="back">Sandbox</button></dialog>
+<script src="three.min.js"></script>
+<script src="src/fabrication.js"></script>
+<script src="src/shipyard.js"></script>
+<script src="src/horizon.js"></script>
+<script src="src/lighting.js"></script>
+<script src="src/particles.js"></script>
+<script src="src/viewport.js"></script>
+<script src="src/dynamics.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/interface.js"></script>
+<script src="src/director.js"></script>
+<script src="src/main.js"></script>
+<div id="micky-itch-cta" style="position:fixed;bottom:12px;right:12px;z-index:99999;display:flex;gap:6px;align-items:center;background:rgba(15,20,28,0.92);border:1px solid #ff6b35;border-radius:999px;padding:6px 12px;font:600 12px/1.2 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.45)"><a href="https://itch.io/s/234994/80-off-6-in-1-3d-physics-94-glb-models-bundle" target="_blank" rel="noopener" style="color:#ffb088;text-decoration:none">★ Get 3D Source & 94+ .GLB Bundle ($3.99) ↗</a><a href="https://lsk12345.github.io/tools/" style="color:#9fb0c7;text-decoration:none;margin-left:6px">All 3D Games</a><button onclick="this.parentElement.remove()" aria-label="Close" style="background:none;border:0;color:#7f8ea3;cursor:pointer;font-size:14px;padding:0 2px">×</button></div>
+</body>
+</html>

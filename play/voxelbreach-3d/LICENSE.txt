@@ -1,0 +1,45 @@
+VOXELBREACH 3D  |  v1.0
+Copyright © Micky
+
+Project use
+
+You may modify the original files included in your copy and use them in
+personal or commercial games, applications, films, images and interactive
+experiences. You may distribute those finished projects with the assets
+integrated. Credit to Micky is appreciated and optional.
+
+You may not resell, share or redistribute the original or modified files
+as standalone assets, source packages, templates or competing asset packs.
+The three-model sampler grants the same project-use rights for its three
+models. No other models or game source are included in the sampler.
+
+The original files are provided as is, without warranty. Third-party software
+in the web and full editions retains the separate license below.
+
+商业项目使用许可
+
+允许修改所获文件，并将其用于个人或商业游戏、应用、影片、图像及交互作品。
+可以随成品发布已整合的资源，无需署名。不得将原文件或修改版作为独立素材、
+源码包、模板或同类素材合集转售、分享或再发布。免费样品内的三款模型适用相同的项目使用许可。
+原始文件按现状提供，不附带担保。网页和完整版包含的第三方软件适用下列独立许可。
+
+Three.js r160  |  MIT License
+Copyright 2010-2023 Three.js Authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions.
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+The Software is provided "as is", without warranty of any kind, express or
+implied, including but not limited to the warranties of merchantability,
+fitness for a particular purpose and noninfringement. In no event shall the
+authors or copyright holders be liable for any claim, damages or other
+liability, whether in an action of contract, tort or otherwise, arising from,
+out of or in connection with the Software or the use or other dealings in the
+Software.

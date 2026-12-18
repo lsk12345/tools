@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lsk12345.github.io/tools/sitemap.xml

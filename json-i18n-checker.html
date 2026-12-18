@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f9f5">
+<meta name="referrer" content="no-referrer">
+<title>JSON Localization Placeholder Validator Online | Micky</title>
+<meta name="description" content="Check {name}, {{user}}, %s and %d in a single JSON file. Compare two locales, find missing keys and save a local QA report without an upload.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://lsk12345.github.io/tools/json-i18n-checker.html">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/studio.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Micky">
+<meta property="og:title" content="JSON Localization Placeholder Validator Online">
+<meta property="og:description" content="Check {name}, {{user}}, %s and %d in a single JSON file. Compare two locales, find missing keys and save a local QA report without an upload.">
+<meta property="og:url" content="https://lsk12345.github.io/tools/json-i18n-checker.html">
+<meta property="og:image" content="https://lsk12345.github.io/tools/assets/share-json.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JSON Localization Placeholder Validator Online · Micky">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JSON Localization Placeholder Validator Online">
+<meta name="twitter:description" content="Check {name}, {{user}}, %s and %d in a single JSON file. Compare two locales, find missing keys and save a local QA report without an upload.">
+<meta name="twitter:image" content="https://lsk12345.github.io/tools/assets/share-json.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "JSON Localization Placeholder Validator Online", "description": "Check {name}, {{user}}, %s and %d in a single JSON file. Compare two locales, find missing keys and save a local QA report without an upload.", "url": "https://lsk12345.github.io/tools/json-i18n-checker.html", "image": "https://lsk12345.github.io/tools/assets/share-json.png", "inLanguage": "en", "author": {"@type": "Organization", "name": "Micky", "url": "https://lsk12345.github.io/tools/", "sameAs": ["https://lsk12345.itch.io", "https://github.com/lsk12345"]}, "operatingSystem": "Any", "applicationCategory": "DeveloperApplication", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script src="assets/convert.js" defer></script>
+<script src="assets/site.js" defer></script>
+</head>
+<body class="page-json">
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="31" height="31" src="assets/mark.svg" alt="">Micky</a>
+<nav aria-label="Primary"><a href="index.html#tools">Tools</a><a href="index.html#pro">Pro kits</a><a href="https://github.com/lsk12345">GitHub <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
+<a class="button dark top" href="https://lsk12345.itch.io">Studio on itch.io <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></header>
+<main id="content" class="wrap">
+<section class="intro"><div class="crumb"><div><a href="index.html#tools">← All tools</a> <small>/ &nbsp; Localization</small></div></div>
+<h1>JSON placeholder checker</h1><p>Compare two locales in one JSON file or check a single resource for malformed tokens.</p></section>
+<noscript>Enable JavaScript to use this tool. All processing runs on your device.</noscript>
+<section class="work" aria-label="JSON input tool">
+<div class="editors">
+<div class="panel"><div class="row"><label for="input">JSON input</label><button id="sample">Example</button><button id="open">Open file</button><input hidden type="file" id="file" accept=".json,.txt" aria-label="Open local file"></div>
+<textarea id="input" data-mode="json" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Paste or drop a UTF-8 file here">{
+  &quot;en&quot;: {
+    &quot;hello&quot;: &quot;Hello, {name}!&quot;,
+    &quot;score&quot;: &quot;%s scored %d points.&quot;,
+    &quot;exit&quot;: &quot;Exit&quot;
+  },
+  &quot;es&quot;: {
+    &quot;hello&quot;: &quot;¡Hola!&quot;,
+    &quot;score&quot;: &quot;%s obtuvo puntos.&quot;,
+    &quot;exit&quot;: &quot;Salir&quot;
+  }
+}</textarea>
+<div class="options"><label>Source <select id="source"></select></label><label>Target <select id="target"></select></label>
+<label><input type="checkbox" id="syntax"> Syntax only</label></div></div>
+<div class="panel"><div class="row"><label for="output">Validation report</label><button id="copy">Copy</button><button id="save">Save .txt</button></div>
+<textarea id="output" data-file="report.txt" readonly spellcheck="false"></textarea>
+<div class="options"><span id="status" role="status"></span></div></div></div>
+<div class="runbar"><button class="button primary" id="run">Check JSON →</button><button id="clear">Clear</button><span>Local only · UTF-8 · 2 MiB max</span></div>
+</section>
+
+<section class="guide"><div class="heading"><h2>How it works</h2><a href="assets/i18nguard-lite.zip" class="text-link" download>↓ i18nguard-lite · MIT .zip</a></div><div class="grid"><article><h3>How do I compare two translations?</h3><p>Use one object such as <code>{"en":{"hi":"Hi {name}"},"es":{"hi":"Hola"}}</code>. Pick the reference and target keys. The report flags <code>/hi</code> for missing <code>{name}</code>. Nested objects and arrays work too.</p></article><article><h3>Can the placeholders move?</h3><p>Named tokens can change position, but their spelling and counts must match. Sequential printf tokens such as <code>%s %d</code> must stay in order. Numbered slots such as <code>%2$d</code> can move. Use <code>%%</code> for a literal percent sign.</p></article><article><h3>What if I only have one language?</h3><p>Select Syntax only to flag broken braces, duplicate JSON keys and suspicious format tokens. A missing token needs a reference for comparison. Literal braces and ICU plurals may need manual review.</p></article></div></section>
+<nav class="related" aria-label="More tools"><strong>More tools</strong><a href="csv-to-latex-booktabs.html">CSV to LaTeX <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="bibtex-cleaner-online.html">BibTeX cleaner <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="godot-2d-shader-gallery.html">Godot shader gallery <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="indie-game-sfx-tester.html">Game UI sound pad <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
+</main>
+<footer><div class="wrap bar"><a class="brand" href="index.html"><img width="31" height="31" src="assets/mark.svg" alt="">Micky</a><span>© 2026 Micky</span>
+<a href="index.html#tools">Free tools</a><a href="https://github.com/lsk12345">GitHub <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="https://lsk12345.itch.io">Studio on itch.io <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></footer>
+</body>
+</html>

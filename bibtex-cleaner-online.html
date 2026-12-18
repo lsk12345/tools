@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f9f5">
+<meta name="referrer" content="no-referrer">
+<title>BibTeX Cleaner Online – Deduplicate &amp; Protect Capitalization | Micky</title>
+<meta name="description" content="Clean a .bib file locally. Remove duplicate entries by citation key or DOI, protect uppercase acronyms like GPU in titles and export formatted BibTeX.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://lsk12345.github.io/tools/bibtex-cleaner-online.html">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/studio.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Micky">
+<meta property="og:title" content="BibTeX Cleaner Online – Deduplicate &amp; Protect Capitalization">
+<meta property="og:description" content="Clean a .bib file locally. Remove duplicate entries by citation key or DOI, protect uppercase acronyms like GPU in titles and export formatted BibTeX.">
+<meta property="og:url" content="https://lsk12345.github.io/tools/bibtex-cleaner-online.html">
+<meta property="og:image" content="https://lsk12345.github.io/tools/assets/share-bib.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BibTeX Cleaner Online – Deduplicate &amp; Protect Capitalization · Micky">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BibTeX Cleaner Online – Deduplicate &amp; Protect Capitalization">
+<meta name="twitter:description" content="Clean a .bib file locally. Remove duplicate entries by citation key or DOI, protect uppercase acronyms like GPU in titles and export formatted BibTeX.">
+<meta name="twitter:image" content="https://lsk12345.github.io/tools/assets/share-bib.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "BibTeX Cleaner Online – Deduplicate & Protect Capitalization", "description": "Clean a .bib file locally. Remove duplicate entries by citation key or DOI, protect uppercase acronyms like GPU in titles and export formatted BibTeX.", "url": "https://lsk12345.github.io/tools/bibtex-cleaner-online.html", "image": "https://lsk12345.github.io/tools/assets/share-bib.png", "inLanguage": "en", "author": {"@type": "Organization", "name": "Micky", "url": "https://lsk12345.github.io/tools/", "sameAs": ["https://lsk12345.itch.io", "https://github.com/lsk12345"]}, "operatingSystem": "Any", "applicationCategory": "DeveloperApplication", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script src="assets/convert.js" defer></script>
+<script src="assets/site.js" defer></script>
+</head>
+<body class="page-bib">
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="31" height="31" src="assets/mark.svg" alt="">Micky</a>
+<nav aria-label="Primary"><a href="index.html#tools">Tools</a><a href="index.html#pro">Pro kits</a><a href="https://github.com/lsk12345">GitHub <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
+<a class="button dark top" href="https://lsk12345.itch.io">Studio on itch.io <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></header>
+<main id="content" class="wrap">
+<section class="intro"><div class="crumb"><div><a href="index.html#tools">← All tools</a> <small>/ &nbsp; Research</small></div></div>
+<h1>BibTeX cleaner</h1><p>Deduplicate citations and protect capitalization in titles before exporting a clean .bib file.</p></section>
+<noscript>Enable JavaScript to use this tool. All processing runs on your device.</noscript>
+<section class="work" aria-label="BibTeX input tool">
+<div class="editors">
+<div class="panel"><div class="row"><label for="input">BibTeX input</label><button id="sample">Example</button><button id="open">Open file</button><input hidden type="file" id="file" accept=".bib,.txt" aria-label="Open local file"></div>
+<textarea id="input" data-mode="bib" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Paste or drop a UTF-8 file here">@article{park26,
+  title = {GPU throughput for FFT kernels},
+  author = {Park, Mei},
+  year = {2026},
+  doi = {10.0000/bench.26}
+}
+
+@article{park26copy,
+  title = &quot;GPU throughput for FFT kernels&quot;,
+  doi = &quot;doi:10.0000/bench.26&quot;
+}</textarea>
+<div class="options"><label><input type="checkbox" id="caps" checked> Protect acronyms</label><label><input type="checkbox" id="doi" checked> Match DOI</label></div></div>
+<div class="panel"><div class="row"><label for="output">Clean BibTeX</label><button id="copy">Copy</button><button id="save">Save .bib</button></div>
+<textarea id="output" data-file="references.bib" readonly spellcheck="false"></textarea>
+<div class="options"><span id="status" role="status"></span></div></div></div>
+<div class="runbar"><button class="button primary" id="run">Clean entries →</button><button id="clear">Clear</button><span>Local only · UTF-8 · 2 MiB max</span></div>
+<p id="preview"></p></section>
+
+<section class="guide"><div class="heading"><h2>How it works</h2></div><div class="grid"><article><h3>How does this BibTeX deduplicator choose a record?</h3><p>The first occurrence wins. Keys match exactly. DOI comparison ignores case and common URL prefixes. Turn off DOI matching to keep separate keys for the same paper. Review the removed keys before updating citations.</p></article><article><h3>How can I protect capitalization?</h3><p>The cleaner wraps all-uppercase acronyms of two or more letters in title fields. For example, <code>GPU</code> becomes <code>{GPU}</code>. Existing braced terms stay intact. Mixed-case names still need manual braces.</p></article><article><h3>What should I review before exporting?</h3><p>Check records with custom macros and comments. The cleaner supports quoted and braced values, preserves string declarations and skips title protection on concatenations. It does not resolve references to removed entries.</p></article></div></section>
+<nav class="related" aria-label="More tools"><strong>More tools</strong><a href="csv-to-latex-booktabs.html">CSV to LaTeX <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="json-i18n-checker.html">JSON i18n checker <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="godot-2d-shader-gallery.html">Godot shader gallery <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="indie-game-sfx-tester.html">Game UI sound pad <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
+</main>
+<footer><div class="wrap bar"><a class="brand" href="index.html"><img width="31" height="31" src="assets/mark.svg" alt="">Micky</a><span>© 2026 Micky</span>
+<a href="index.html#tools">Free tools</a><a href="https://github.com/lsk12345">GitHub <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="https://lsk12345.itch.io">Studio on itch.io <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></footer>
+</body>
+</html>
