@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>VehicleForge 3D · Proving Grounds</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;overflow:hidden;background:#131423;color:white;height:100%;font:600 16px Arial,sans-serif;touch-action:none;user-select:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;outline:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;letter-spacing:3px;color:#ddff37}
+</style>
+</head>
+<body>
+<canvas id="road"></canvas>
+<canvas id="dash" tabindex="0" aria-label="VehicleForge 3D. Drive with arrows or WASD, Space to drift, Shift for nitro, 1 to 4 to change vehicle, Tab for sectors, R to reset, I to toggle suspension, M for sound, C for camera."></canvas>
+<div id="load">VEHICLEFORGE 3D &nbsp; / &nbsp; LOADING TRACK</div>
+<script src="three.min.js"></script><script src="models.js"></script><script src="track.js"></script><script src="drive.js"></script><script src="console.js"></script>
+<div id="micky-itch-cta" style="position:fixed;bottom:12px;right:12px;z-index:99999;display:flex;gap:6px;align-items:center;background:rgba(15,20,28,0.92);border:1px solid #ff6b35;border-radius:999px;padding:6px 12px;font:600 12px/1.2 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.45)"><a href="https://lsk12345.itch.io/vehicleforge-3d" target="_blank" rel="noopener" style="color:#ffb088;text-decoration:none">★ Get VehicleForge 3D Godot 4 Kit ($1.49) ↗</a><a href="https://lsk12345.github.io/tools/" style="color:#9fb0c7;text-decoration:none;margin-left:6px">All 3D Games</a><button onclick="this.parentElement.remove()" aria-label="Close" style="background:none;border:0;color:#7f8ea3;cursor:pointer;font-size:14px;padding:0 2px">×</button></div>
+</body>
+</html>

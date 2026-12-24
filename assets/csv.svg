@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 148" width="360" height="148">
+<g transform="translate(124 33) rotate(-5)">
+<rect x="4" y="5" width="142" height="96" fill="#171b2d" rx="6" stroke="#171b2d" stroke-width="2"/>
+<rect x="0" y="0" width="142" height="96" fill="#fffef7" rx="6" stroke="#171b2d" stroke-width="2"/>
+<path d="M11 16h120m-120 19h120m-120 45h120" fill="none" stroke="#171b2d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M13 26h43m16 0h17m17 0h20" fill="none" stroke="#374df4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M13 44h43m16 0h17m17 0h20" fill="none" stroke="#171b2d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M13 62h43m16 0h17m17 0h20" fill="none" stroke="#171b2d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(88 16) rotate(6)">
+<rect x="2" y="3" width="68" height="39" fill="#171b2d" rx="6" stroke="#171b2d" stroke-width="2"/>
+<rect x="0" y="0" width="68" height="39" fill="#374df4" rx="6" stroke="#171b2d" stroke-width="2"/>
+<text x="34" y="25" font-size="18" fill="white" font-weight="700" font-family="monospace" text-anchor="middle">CSV</text>
+</g>
+<g transform="translate(274 31) scale(0.62)"><path d="M0 -22 Q2 -3 18 0 Q2 2 0 22 Q-2 2 -18 0 Q-2 -3 0 -22Z" fill="#bbf779" stroke="#171b2d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</svg>

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f9f5">
+<meta name="referrer" content="no-referrer">
+<title>Godot 4 2D Shaders – Foil Card, CRT &amp; Hit Flash | Micky</title>
+<meta name="description" content="Try a foil card, CRT scanlines and a hit flash in WebGL. Copy three free Godot 4 CanvasItem shaders and tune their uniforms in the Inspector.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://lsk12345.github.io/tools/godot-2d-shader-gallery.html">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/studio.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Micky">
+<meta property="og:title" content="Godot 4 2D Shaders – Foil Card, CRT &amp; Hit Flash">
+<meta property="og:description" content="Try a foil card, CRT scanlines and a hit flash in WebGL. Copy three free Godot 4 CanvasItem shaders and tune their uniforms in the Inspector.">
+<meta property="og:url" content="https://lsk12345.github.io/tools/godot-2d-shader-gallery.html">
+<meta property="og:image" content="https://lsk12345.github.io/tools/assets/share-shader.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Godot 4 2D Shaders – Foil Card, CRT &amp; Hit Flash · Micky">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Godot 4 2D Shaders – Foil Card, CRT &amp; Hit Flash">
+<meta name="twitter:description" content="Try a foil card, CRT scanlines and a hit flash in WebGL. Copy three free Godot 4 CanvasItem shaders and tune their uniforms in the Inspector.">
+<meta name="twitter:image" content="https://lsk12345.github.io/tools/assets/share-shader.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Godot 4 2D Shaders – Foil Card, CRT & Hit Flash", "description": "Try a foil card, CRT scanlines and a hit flash in WebGL. Copy three free Godot 4 CanvasItem shaders and tune their uniforms in the Inspector.", "url": "https://lsk12345.github.io/tools/godot-2d-shader-gallery.html", "image": "https://lsk12345.github.io/tools/assets/share-shader.png", "inLanguage": "en", "author": {"@type": "Organization", "name": "Micky", "url": "https://lsk12345.github.io/tools/", "sameAs": ["https://lsk12345.itch.io", "https://github.com/lsk12345"]}, "operatingSystem": "Any", "applicationCategory": "DeveloperApplication", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script src="assets/site.js" defer></script>
+<script src="assets/shader.js" defer></script>
+</head>
+<body class="page-shader">
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="31" height="31" src="assets/mark.svg" alt="">Micky</a>
+<nav aria-label="Primary"><a href="index.html#tools">Tools</a><a href="index.html#pro">Pro kits</a><a href="https://github.com/lsk12345">GitHub <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
+<a class="button dark top" href="https://itch.io/s/233674/80-off-godot-4-complete-starter-kits-vfx-shaders-suite">Godot 4 9-Pack Suite · $4.49 <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></header>
+<main id="content" class="wrap">
+<section class="intro"><div class="crumb"><div><a href="index.html#tools">← All tools</a> <small>/ &nbsp; Game dev</small></div><div class="shortcut"><a href="https://lsk12345.itch.io/godot4-juicy-2d-ui-shaders">16 Godot shaders · $1.00 (-80%) <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+<h1>Godot 4 shader gallery</h1><p>Tune a foil card, CRT scanlines or a hit flash, then copy the matching CanvasItem shader.</p></section>
+<noscript>Enable JavaScript to use this tool. All processing runs on your device.</noscript>
+<section class="work" aria-label="Godot shader lab">
+<div class="row tabs"><button data-effect="0" data-file="foil_stripe.gdshader" aria-pressed="true">Foil card</button><button data-effect="1" data-file="crt_lines.gdshader" aria-pressed="false">CRT lines</button><button data-effect="2" data-file="hit_flash.gdshader" aria-pressed="false">Hit flash</button></div>
+<div class="editors">
+<div class="panel"><div class="stage dots"><div id="crystal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 520" width="420" height="520">
+<rect x="6" y="6" width="408" height="508" fill="#171b2d" rx="30" stroke="#fbf5d4" stroke-width="9"/>
+<rect x="27" y="28" width="366" height="464" fill="#343e98" rx="15" stroke="#989aff" stroke-width="4"/>
+<path d="M45 202l165 -93 165 93" fill="none" stroke="#525ccb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M45 232l165 -93 165 93" fill="none" stroke="#525ccb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M45 262l165 -93 165 93" fill="none" stroke="#525ccb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M45 292l165 -93 165 93" fill="none" stroke="#525ccb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M45 322l165 -93 165 93" fill="none" stroke="#525ccb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M45 352l165 -93 165 93" fill="none" stroke="#525ccb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(76 139) scale(0.85)"><path d="M0 -22 Q2 -3 18 0 Q2 2 0 22 Q-2 2 -18 0 Q-2 -3 0 -22Z" fill="#bbf779" stroke="#171b2d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</g><g transform="translate(320 370) scale(0.85)"><path d="M0 -22 Q2 -3 18 0 Q2 2 0 22 Q-2 2 -18 0 Q-2 -3 0 -22Z" fill="#bbf779" stroke="#171b2d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</g><g transform="translate(336 158) scale(0.85)"><path d="M0 -22 Q2 -3 18 0 Q2 2 0 22 Q-2 2 -18 0 Q-2 -3 0 -22Z" fill="#bbf779" stroke="#171b2d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</g><g transform="translate(95 348) scale(0.85)"><path d="M0 -22 Q2 -3 18 0 Q2 2 0 22 Q-2 2 -18 0 Q-2 -3 0 -22Z" fill="#bbf779" stroke="#171b2d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</g><g transform="translate(98 169) scale(14)">
+<rect x="4" y="0" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="5" y="0" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="6" y="0" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="7" y="0" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="8" y="0" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="9" y="0" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="10" y="0" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="11" y="0" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="3" y="1" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="4" y="1" width="1.03" height="1.03" fill="#f9fffe" rx="0" stroke="none" stroke-width="2"/>
+<rect x="5" y="1" width="1.03" height="1.03" fill="#f9fffe" rx="0" stroke="none" stroke-width="2"/>
+<rect x="6" y="1" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="7" y="1" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="8" y="1" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="9" y="1" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="10" y="1" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="11" y="1" width="1.03" height="1.03" fill="#4abaff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="12" y="1" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="2" y="2" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="3" y="2" width="1.03" height="1.03" fill="#f9fffe" rx="0" stroke="none" stroke-width="2"/>
+<rect x="4" y="2" width="1.03" height="1.03" fill="#f9fffe" rx="0" stroke="none" stroke-width="2"/>
+<rect x="5" y="2" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="6" y="2" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="7" y="2" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="8" y="2" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="9" y="2" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="10" y="2" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="11" y="2" width="1.03" height="1.03" fill="#4abaff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="12" y="2" width="1.03" height="1.03" fill="#4abaff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="13" y="2" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="1" y="3" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="2" y="3" width="1.03" height="1.03" fill="#f9fffe" rx="0" stroke="none" stroke-width="2"/>
+<rect x="3" y="3" width="1.03" height="1.03" fill="#f9fffe" rx="0" stroke="none" stroke-width="2"/>
+<rect x="4" y="3" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="5" y="3" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="6" y="3" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="7" y="3" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="8" y="3" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="9" y="3" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="10" y="3" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="11" y="3" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="12" y="3" width="1.03" height="1.03" fill="#4abaff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="13" y="3" width="1.03" height="1.03" fill="#4abaff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="14" y="3" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="0" y="4" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="1" y="4" width="1.03" height="1.03" fill="#f9fffe" rx="0" stroke="none" stroke-width="2"/>
+<rect x="2" y="4" width="1.03" height="1.03" fill="#f9fffe" rx="0" stroke="none" stroke-width="2"/>
+<rect x="3" y="4" width="1.03" height="1.03" fill="#f9fffe" rx="0" stroke="none" stroke-width="2"/>
+<rect x="4" y="4" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="5" y="4" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="6" y="4" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="7" y="4" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="8" y="4" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="9" y="4" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="10" y="4" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="11" y="4" width="1.03" height="1.03" fill="#4abaff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="12" y="4" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="13" y="4" width="1.03" height="1.03" fill="#4abaff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="14" y="4" width="1.03" height="1.03" fill="#4abaff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="15" y="4" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="0" y="5" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="1" y="5" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="2" y="5" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="3" y="5" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="4" y="5" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="5" y="5" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="6" y="5" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="7" y="5" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="8" y="5" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="9" y="5" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="10" y="5" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="11" y="5" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="12" y="5" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="13" y="5" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="14" y="5" width="1.03" height="1.03" fill="#374df4" rx="0" stroke="none" stroke-width="2"/>
+<rect x="15" y="5" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="1" y="6" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="2" y="6" width="1.03" height="1.03" fill="#4abaff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="3" y="6" width="1.03" height="1.03" fill="#4abaff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="4" y="6" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="5" y="6" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="6" y="6" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="7" y="6" width="1.03" height="1.03" fill="#f9fffe" rx="0" stroke="none" stroke-width="2"/>
+<rect x="8" y="6" width="1.03" height="1.03" fill="#f9fffe" rx="0" stroke="none" stroke-width="2"/>
+<rect x="9" y="6" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="10" y="6" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="11" y="6" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="12" y="6" width="1.03" height="1.03" fill="#4abaff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="13" y="6" width="1.03" height="1.03" fill="#374df4" rx="0" stroke="none" stroke-width="2"/>
+<rect x="14" y="6" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="2" y="7" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="3" y="7" width="1.03" height="1.03" fill="#4abaff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="4" y="7" width="1.03" height="1.03" fill="#4abaff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="5" y="7" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="6" y="7" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="7" y="7" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="8" y="7" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="9" y="7" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="10" y="7" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="11" y="7" width="1.03" height="1.03" fill="#4abaff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="12" y="7" width="1.03" height="1.03" fill="#374df4" rx="0" stroke="none" stroke-width="2"/>
+<rect x="13" y="7" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="3" y="8" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="4" y="8" width="1.03" height="1.03" fill="#4abaff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="5" y="8" width="1.03" height="1.03" fill="#4abaff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="6" y="8" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="7" y="8" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="8" y="8" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="9" y="8" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="10" y="8" width="1.03" height="1.03" fill="#4abaff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="11" y="8" width="1.03" height="1.03" fill="#374df4" rx="0" stroke="none" stroke-width="2"/>
+<rect x="12" y="8" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="4" y="9" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="5" y="9" width="1.03" height="1.03" fill="#4abaff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="6" y="9" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="7" y="9" width="1.03" height="1.03" fill="#96f6ff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="8" y="9" width="1.03" height="1.03" fill="#4abaff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="9" y="9" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="10" y="9" width="1.03" height="1.03" fill="#374df4" rx="0" stroke="none" stroke-width="2"/>
+<rect x="11" y="9" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="5" y="10" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="6" y="10" width="1.03" height="1.03" fill="#374df4" rx="0" stroke="none" stroke-width="2"/>
+<rect x="7" y="10" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="8" y="10" width="1.03" height="1.03" fill="#4abaff" rx="0" stroke="none" stroke-width="2"/>
+<rect x="9" y="10" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="10" y="10" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="6" y="11" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="7" y="11" width="1.03" height="1.03" fill="#374df4" rx="0" stroke="none" stroke-width="2"/>
+<rect x="8" y="11" width="1.03" height="1.03" fill="#374df4" rx="0" stroke="none" stroke-width="2"/>
+<rect x="9" y="11" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="7" y="12" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+<rect x="8" y="12" width="1.03" height="1.03" fill="#171b2d" rx="0" stroke="none" stroke-width="2"/>
+</g>
+<text x="57" y="81" font-size="24" fill="white" font-weight="700" font-family="monospace" text-anchor="start">MKY  /  03</text>
+<text x="210" y="453" font-size="38" fill="white" font-weight="700" font-family="monospace" text-anchor="middle">PRISM</text>
+
+</svg>
+</div><canvas id="gl" width="420" height="520" hidden aria-label="Crystal card with selected shader"></canvas><small id="gpu" role="status">Static view</small></div>
+<div class="row sliders"><label class="slider">Strength<input type="range" id="level" min="0" max="100" value="70"><output for="level" id="amount">70%</output></label><button id="toggle">Pause</button></div></div>
+<div class="panel"><div class="row"><label id="file-name" for="code">Godot shader</label><button id="copy">Copy</button></div>
+<textarea id="code" readonly spellcheck="false"></textarea><p id="effect-note"></p><pre hidden id="src-0">shader_type canvas_item;
+
+uniform float speed : hint_range(0.0, 2.0) = 0.4;
+uniform float strength : hint_range(0.0, 1.0) = 0.7;
+
+void fragment() {
+    float x = UV.x + 0.45 * UV.y;
+    float pos = fract(TIME * speed) * 1.9 - 0.2;
+    float band = 1.0 - smoothstep(0.0, 0.2, abs(x - pos));
+    vec3 hue = 0.5 + 0.5 * cos(TAU * (x + vec3(0.0, 0.33, 0.67)));
+    COLOR.rgb = mix(COLOR.rgb, hue, band * strength);
+}
+</pre><pre hidden id="src-1">shader_type canvas_item;
+
+uniform float strength : hint_range(0.0, 1.0) = 0.4;
+uniform float pitch : hint_range(2.0, 12.0) = 4.0;
+
+void fragment() {
+    float stripe = 0.5 + 0.5 * cos(TAU * FRAGCOORD.y / pitch);
+    COLOR.rgb *= 1.0 - strength * stripe;
+}
+</pre><pre hidden id="src-2">shader_type canvas_item;
+
+uniform float flash : hint_range(0.0, 1.0) = 0.65;
+uniform vec4 tint : source_color = vec4(1.0, 0.98, 0.85, 1.0);
+
+void fragment() {
+    // Fragment COLOR already includes the texture and node modulation.
+    COLOR.rgb = mix(COLOR.rgb, tint.rgb, flash * tint.a);
+}
+</pre></div></div></section>
+<aside class="upgrade"><div><small>Offline Pro</small><h2>Get the full collection</h2><p>Add pixel dissolve, outline glow, cooldowns, water reflection and more. Get 16 editable shaders, a Godot gallery scene, six textures and an English / Chinese guide.</p></div>
+<div class="buy"><a href="https://lsk12345.itch.io/godot4-juicy-2d-ui-shaders" class="button lime">Get Godot 4 Juicy 16 Shaders · $4.99 <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="bundle-link" href="https://itch.io/s/233674/80-off-godot-4-complete-starter-kits-vfx-shaders-suite">Godot 4 9-Pack Suite · $4.49 <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></aside>
+<section class="guide"><div class="heading"><h2>How it works</h2><a href="assets/godot4-juicy-shaders-starter.zip" class="text-link" download>↓ godot4-juicy-shaders-starter · MIT .zip</a></div><div class="grid"><article><h3>How do I use a Godot 4 2D shader?</h3><p>Add a Sprite2D with a texture. Set its Material to a new ShaderMaterial. Create a Shader resource and paste one complete snippet. Select the material to tune the uniforms. Use a full texture for the foil sweep.</p></article><article><h3>How do the effects differ?</h3><p>Foil uses UV coordinates and time to move a color band. CRT darkens rows in screen space. Hit flash preserves sprite opacity while mixing toward a tint. Animate the flash uniform from one to zero on impact.</p></article><article><h3>Does the preview use Godot?</h3><p>The live view runs compact WebGL equivalents. The hit preview pulses automatically. In Godot you control the pulse timing. The three starter files use the MIT license. The commercial collection has its own terms.</p></article></div></section>
+<nav class="related" aria-label="More tools"><strong>More tools</strong><a href="csv-to-latex-booktabs.html">CSV to LaTeX <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="json-i18n-checker.html">JSON i18n checker <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="bibtex-cleaner-online.html">BibTeX cleaner <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="indie-game-sfx-tester.html">Game UI sound pad <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
+</main>
+<footer><div class="wrap bar"><a class="brand" href="index.html"><img width="31" height="31" src="assets/mark.svg" alt="">Micky</a><span>© 2026 Micky</span>
+<a href="index.html#tools">Free tools</a><a href="https://github.com/lsk12345">GitHub <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="https://lsk12345.itch.io">Studio on itch.io <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></footer>
+</body>
+</html>

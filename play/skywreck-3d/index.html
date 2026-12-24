@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+ <title>SKYWRECK 3D — Mid-Air Wing Fracture &amp; Crash-Landing Physics + 16 .GLB</title>
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+<main id="menu">
+ <div class="shade"></div>
+ <header>
+  <div class="brand"><svg viewBox="0 0 57 29"><path fill="currentColor" d="M0 0h18l10 11L39 0h18L28 29z"/><path fill="#ff5327" d="M22 0h13l-7 7z"/></svg>Micky <span>/</span> FLIGHT SYSTEMS</div>
+  <div class="actions"><button class="slim" id="sound">SOUND ON</button><button class="slim" id="help">CONTROLS <b>?</b></button></div>
+ </header>
+ <div id="select">
+  <div class="mast"><h1>SKYWRECK</h1><i>3D</i></div>
+  <div class="kicker">FLIGHT &amp; FRACTURE PHYSICS</div>
+  <div id="modes">
+   <button class="mode active"><span>01</span><strong>Crash &amp; Aero Sandbox</strong><i>›</i></button>
+   <button class="mode"><span>02</span><strong>Mayday Landings</strong><i>›</i></button>
+   <button class="mode"><span>03</span><strong>Flak Gauntlet Strike</strong><i>›</i></button>
+  </div>
+  <div class="row" id="variants"><button id="back" aria-label="Previous scenario">‹</button><span id="variant"></span><button id="next" aria-label="Next scenario">›</button></div>
+  <button id="launch">LAUNCH <kbd>SPACE</kbd><svg viewBox="0 0 38 20"><path fill="none" stroke="currentColor" stroke-width="3" d="M0 10H34M25 1L35 10L25 19"/></svg></button>
+ </div>
+ <div id="picker">
+  <div class="row">
+   <button id="prevPlane" aria-label="Previous aircraft">‹</button>
+   <div><label id="variantId"></label><strong id="craft"></strong></div>
+   <button id="nextPlane" aria-label="Next aircraft">›</button>
+  </div>
+  <div id="tabs"></div>
+ </div>
+ <footer><b>+</b> Micky &nbsp; / &nbsp; 3D PHYSICS &amp; .GLB SERIES <span>V 1.0 &nbsp; <b>+</b></span></footer>
+</main>
+<section id="hud" hidden>
+ <canvas id="scope"></canvas>
+ <div id="status"><span id="mission"></span><div id="objective"></div></div>
+ <div class="actions"><button class="slim" data-key="KeyC">C · CAM</button><button class="slim" data-key="KeyT">T · SLOW</button><button class="slim" data-key="KeyV">V · LOAD</button><button class="slim" data-key="KeyL">L · SUN</button><button class="slim" data-key="KeyR">R · RESET</button><button class="slim" data-key="Escape" aria-label="Pause">Ⅱ</button></div>
+ <div id="telemetry"><b id="physical"></b><span id="health"></span></div>
+ <div id="toast"></div>
+ <div id="tools">
+  <button data-key="Digit1"><b>1</b><span id="weapon">Flak</span></button>
+  <button data-key="Digit2"><b>2</b>Stress</button>
+  <button data-key="Digit3"><b>3</b>Drones</button>
+  <button data-key="Digit4"><b>4</b>Gear</button>
+ </div>
+ <div id="stick"><div></div></div>
+ <div id="pedals"><button data-hold="KeyQ">◀</button><button data-hold="KeyE">▶</button><button data-hold="ShiftLeft">BOOST</button><button data-hold="KeyB">BRAKE</button></div>
+ <div id="hint">W / S &nbsp; PITCH &nbsp; · &nbsp; A / D &nbsp; ROLL &nbsp; · &nbsp; Q / E &nbsp; YAW &nbsp; · &nbsp; SHIFT &nbsp; BOOST &nbsp; · &nbsp; B &nbsp; BRAKE &nbsp; · &nbsp; M &nbsp; MOUSE</div>
+</section>
+<aside id="modal" hidden>
+ <article>
+  <label id="overline">FLIGHT DECK</label>
+  <h2 id="heading">Pilot controls</h2>
+  <div id="manual">
+   <p>Pull back with S. Bank, then pull to turn. Ease off before the wing roots reach their limit. Counter a lost left tip with right roll.</p>
+   <dl>
+    <dt>W / S</dt><dd>Nose down / up</dd><dt>A / D</dt><dd>Roll left / right</dd>
+    <dt>Q / E</dt><dd>Rudder left / right</dd><dt>SHIFT / B</dt><dd>Boost / brake</dd>
+    <dt>M</dt><dd>Mouse steering</dd><dt>C</dt><dd>Camera · drag to orbit</dd>
+    <dt>1</dt><dd>Flak or rockets</dd><dt>2</dt><dd>Engine / spar test</dd>
+    <dt>3</dt><dd>Drone formation</dd><dt>4</dt><dd>Gear &amp; tailhook</dd>
+    <dt>V / T</dt><dd>Forces / slow motion</dd><dt>L</dt><dd>Day / storm</dd>
+    <dt>R</dt><dd>Restart scenario</dd><dt>ESC</dt><dd>Pause / hangar</dd>
+   </dl>
+   <p>Touch the left stick to steer. Land wings level below 6 m/s descent. Hold brake on the runway. Catch a carrier wire with gear down.</p>
+  </div>
+  <p id="result"></p>
+  <div class="row"><button id="return">Resume</button><button id="quit">Hangar</button></div>
+ </article>
+</aside>
+<script src="three.min.js"></script><script src="src/geometry.js"></script>
+<script src="src/aircraft_assembly.js"></script><script src="src/airbase_models.js"></script>
+<script src="src/island_carrier_airbase.js"></script><script src="src/aero_surfaces.js"></script>
+<script src="src/flak_and_damage.js"></script><script src="src/aviation_audio.js"></script>
+<script src="src/trailer_director.js"></script><script src="src/game_main.js"></script>
+<div id="micky-itch-cta" style="position:fixed;bottom:12px;right:12px;z-index:99999;display:flex;gap:6px;align-items:center;background:rgba(15,20,28,0.92);border:1px solid #ff6b35;border-radius:999px;padding:6px 12px;font:600 12px/1.2 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.45)"><a href="https://itch.io/s/234994/80-off-6-in-1-3d-physics-94-glb-models-bundle" target="_blank" rel="noopener" style="color:#ffb088;text-decoration:none">★ Get 3D Source &amp; 94+ .GLB Bundle ($3.99) ↗</a><a href="https://lsk12345.github.io/tools/" style="color:#9fb0c7;text-decoration:none;margin-left:6px">All 3D Games</a><button onclick="this.parentElement.remove()" aria-label="Close" style="background:none;border:0;color:#7f8ea3;cursor:pointer;font-size:14px;padding:0 2px">×</button></div>
+</body>
+</html>

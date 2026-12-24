@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f9f5">
+<meta name="referrer" content="no-referrer">
+<title>CSV to LaTeX Booktabs Table Generator Online | Micky</title>
+<meta name="description" content="Paste CSV or TSV to generate a LaTeX booktabs table online. Preview rows, escape special characters and download a .tex fragment locally for free.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://lsk12345.github.io/tools/csv-to-latex-booktabs.html">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/studio.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Micky">
+<meta property="og:title" content="CSV to LaTeX Booktabs Table Generator Online">
+<meta property="og:description" content="Paste CSV or TSV to generate a LaTeX booktabs table online. Preview rows, escape special characters and download a .tex fragment locally for free.">
+<meta property="og:url" content="https://lsk12345.github.io/tools/csv-to-latex-booktabs.html">
+<meta property="og:image" content="https://lsk12345.github.io/tools/assets/share-csv.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CSV to LaTeX Booktabs Table Generator Online · Micky">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CSV to LaTeX Booktabs Table Generator Online">
+<meta name="twitter:description" content="Paste CSV or TSV to generate a LaTeX booktabs table online. Preview rows, escape special characters and download a .tex fragment locally for free.">
+<meta name="twitter:image" content="https://lsk12345.github.io/tools/assets/share-csv.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "CSV to LaTeX Booktabs Table Generator Online", "description": "Paste CSV or TSV to generate a LaTeX booktabs table online. Preview rows, escape special characters and download a .tex fragment locally for free.", "url": "https://lsk12345.github.io/tools/csv-to-latex-booktabs.html", "image": "https://lsk12345.github.io/tools/assets/share-csv.png", "inLanguage": "en", "author": {"@type": "Organization", "name": "Micky", "url": "https://lsk12345.github.io/tools/", "sameAs": ["https://lsk12345.itch.io", "https://github.com/lsk12345"]}, "operatingSystem": "Any", "applicationCategory": "DeveloperApplication", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script src="assets/convert.js" defer></script>
+<script src="assets/site.js" defer></script>
+</head>
+<body class="page-csv">
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img width="31" height="31" src="assets/mark.svg" alt="">Micky</a>
+<nav aria-label="Primary"><a href="index.html#tools">Tools</a><a href="index.html#pro">Pro kits</a><a href="https://github.com/lsk12345">GitHub <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
+<a class="button dark top" href="https://lsk12345.itch.io">Studio on itch.io <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></header>
+<main id="content" class="wrap">
+<section class="intro"><div class="crumb"><div><a href="index.html#tools">← All tools</a> <small>/ &nbsp; Research</small></div></div>
+<h1>CSV to LaTeX booktabs</h1><p>Paste spreadsheet data to preview a three-rule table and export a LaTeX fragment.</p></section>
+<noscript>Enable JavaScript to use this tool. All processing runs on your device.</noscript>
+<section class="work" aria-label="CSV input tool">
+<div class="editors">
+<div class="panel"><div class="row"><label for="input">CSV input</label><button id="sample">Example</button><button id="open">Open file</button><input hidden type="file" id="file" accept=".csv,.tsv,.txt" aria-label="Open local file"></div>
+<textarea id="input" data-mode="csv" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Paste or drop a UTF-8 file here">Method,Score,Time (ms)
+Baseline,82.1,34
+&quot;Index, v2&quot;,86.4,21
+Fast_path,89.7,16</textarea>
+<div class="options"><label>Separator <select id="delimiter"><option value="comma">Comma</option><option value="tab">Tab</option></select></label>
+<label>Alignment <select id="alignment"><option value="auto">Auto</option><option value="l">Left</option><option value="c">Center</option><option value="r">Right</option></select></label></div></div>
+<div class="panel"><div class="row"><label for="output">LaTeX output</label><button id="copy">Copy</button><button id="save">Save .tex</button></div>
+<textarea id="output" data-file="table.tex" readonly spellcheck="false"></textarea>
+<div class="options"><span id="status" role="status"></span></div></div></div>
+<div class="runbar"><button class="button primary" id="run">Generate LaTeX →</button><button id="clear">Clear</button><span>Local only · UTF-8 · 2 MiB max</span></div>
+<div class="peek"><small>Table preview · first five records</small><div id="preview"></div></div></section>
+
+<section class="guide"><div class="heading"><h2>How it works</h2><a href="assets/booktabs-bench-cli.zip" class="text-link" download>↓ booktabs-bench-cli · MIT .zip</a></div><div class="grid"><article><h3>How do I turn CSV into a LaTeX table?</h3><p>Use unique column names on the first line. A quoted cell can include commas, doubled quotes or line breaks. Select Tab for TSV copied from a spreadsheet. The preview shows the header and up to five records. The export includes every row.</p></article><article><h3>Which package do I need?</h3><p>Add <code>\usepackage{booktabs}</code> to your preamble. Paste the tabular block between <code>\begin{table}</code> and <code>\end{table}</code>. The three rules use <code>\toprule</code>, <code>\midrule</code> and <code>\bottomrule</code>.</p></article><article><h3>What changes during conversion?</h3><p>The generator collapses whitespace and escapes LaTeX symbols such as <code>&amp;</code>, <code>%</code> and <code>_</code>. Values stay as text. The first column defaults to left alignment and the rest to right alignment. Use up to 2,000 rows and 40 columns.</p></article></div></section>
+<nav class="related" aria-label="More tools"><strong>More tools</strong><a href="json-i18n-checker.html">JSON i18n checker <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="bibtex-cleaner-online.html">BibTeX cleaner <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="godot-2d-shader-gallery.html">Godot shader gallery <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="indie-game-sfx-tester.html">Game UI sound pad <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
+</main>
+<footer><div class="wrap bar"><a class="brand" href="index.html"><img width="31" height="31" src="assets/mark.svg" alt="">Micky</a><span>© 2026 Micky</span>
+<a href="index.html#tools">Free tools</a><a href="https://github.com/lsk12345">GitHub <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="https://lsk12345.itch.io">Studio on itch.io <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></footer>
+</body>
+</html>

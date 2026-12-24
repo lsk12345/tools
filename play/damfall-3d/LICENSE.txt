@@ -1,0 +1,41 @@
+DAMFALL 3D  /  v1.0
+Copyright 2026 Micky
+
+Permission for the recipient
+
+You may play the sandbox and use, modify and incorporate the original models
+and code included in your edition into personal or commercial games,
+applications, films and rendered artwork. You may distribute those finished
+projects. Credit to Micky is appreciated and optional.
+
+Keep the original files for your own use. Permission does not include selling,
+sharing or repackaging the source, the sandbox itself or the models as a
+standalone download, source collection, template or asset pack. The same
+model permissions apply to the free sampler.
+
+The materials are provided as is, without warranty. All rights outside this
+permission are reserved. The bundled third-party library has its own license
+below.
+
+Support  apinglv@qq.com
+
+Three.js  /  MIT License
+Copyright 2010-2023 Three.js Authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to
+deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions.
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+The Software is provided "as is", without warranty of any kind, express or
+implied, including but not limited to the warranties of merchantability,
+fitness for a particular purpose and noninfringement. In no event shall the
+authors or copyright holders be liable for any claim, damages or other
+liability, whether in an action of contract, tort or otherwise, arising from,
+out of or in connection with the Software or the use or other dealings in
+the Software.

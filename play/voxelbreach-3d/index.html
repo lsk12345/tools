@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#111929"><meta name="author" content="Micky">
+<title>VOXELBREACH 3D — Castle Masonry Siege &amp; Collapse Physics + 18 .GLB Models</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="world" aria-label="Island citadel"></canvas>
+<canvas id="overlay" aria-hidden="true"></canvas>
+<div id="hud">
+ <header>
+  <div class="brand">
+   <svg viewBox="0 0 48 54" aria-hidden="true"><path d="M2 3h44v28Q42 43 24 52 5 43 2 31Z" fill="#a02c25" stroke="#f5c470" stroke-width="2"/><path d="M24 6h19v24q-3 10-19 18" fill="#761c21"/><path fill="#ffda83" d="M9 14h4v4h4v-4h3v9h-1v3h10v-3h-1v-9h3v4h4v-4h4v9h-2v10l-8 6v-6a5 5 0 0 0-10 0v6l-8-6V23H9ZM24 7l4 4-4 4-4-4Z"/></svg>
+   <h1>Voxelbreach <em>3D</em></h1>
+  </div>
+  <nav aria-label="Game modes">
+   <button data-mode="0" title="Free Siege Sandbox" aria-pressed="true"><i data-icon="castle"></i>Free Siege</button>
+   <button data-mode="1" title="Royal Sappers Contracts"><i data-icon="scroll"></i>Contracts</button>
+   <button data-mode="2" title="Hold the Keep"><i data-icon="shield"></i>Hold the Keep</button>
+  </nav>
+  <div class="quick">
+   <button id="audio" title="Toggle sound" aria-label="Toggle sound"></button>
+   <button id="help" title="Field guide" aria-label="Field guide" data-icon="help"></button>
+   <button id="full" title="Fullscreen" aria-label="Fullscreen" data-icon="screen"></button>
+  </div>
+ </header>
+ <aside class="plate" id="status">
+  <div class="row"><span id="sub">Citadel integrity</span><b id="percent">100%</b></div>
+  <div id="meter"><div></div></div>
+  <div id="detail"></div>
+  <div id="contractNav" hidden><button>01</button><button>02</button><button>03</button></div>
+ </aside>
+ <section id="utilities" class="plate" aria-label="Simulation controls">
+  <button id="xray" aria-label="Load X-ray" title="Load X-ray  [V]"><i data-icon="eye"></i><kbd>V</kbd></button>
+  <button id="slow" aria-label="Bullet-time" title="Bullet-time  [T]"><i data-icon="timer"></i><kbd>T</kbd></button>
+  <button id="night" aria-label="Lighting" title="Day or thunderstorm  [L]"><i></i><kbd>L</kbd></button>
+  <button id="reset" aria-label="Rebuild" title="Rebuild  [R]"><i data-icon="reset"></i><kbd>R</kbd></button>
+ </section>
+ <section class="plate" id="viewControls">
+  <button id="plus" aria-label="Zoom in" data-icon="plus" title="Zoom in"></button>
+  <button id="home" aria-label="Reset view" data-icon="home" title="Reset view"></button>
+  <button id="minus" aria-label="Zoom out" data-icon="minus" title="Zoom out"></button>
+ </section>
+ <div id="legend" class="plate" hidden>Load <span></span> Critical <b></b> Powder</div>
+ <div id="notice" role="status"></div>
+ <div id="dock">
+  <div id="weapons" aria-label="Siege equipment"></div>
+  <button id="fire"><i data-icon="focus"></i><strong>Fire</strong><kbd>Space</kbd><span></span></button>
+ </div>
+ <div id="hints"><b>Click</b> fire <span>◆</span> <b>Drag</b> orbit <span>◆</span> <b>Scroll</b> zoom</div>
+ <div id="result" class="plate" hidden><small></small><h2></h2><button></button></div>
+ <div id="shade" hidden>
+  <section class="plate" role="dialog" aria-modal="true" aria-label="Field guide">
+   <button id="close" data-icon="close" aria-label="Close"></button>
+   <div class="kicker">Voxelbreach 3D</div>
+   <h2>Field guide</h2>
+   <p>Click or tap a target to fire. Drag to orbit. Scroll or pinch to zoom. Right-drag or use two fingers to pan. Use Home to recenter.</p>
+   <p><b>Free Siege Sandbox</b> gives you unlimited shots. In <b>Royal Sappers Contracts</b>, watch your shot count. In <b>Hold the Keep</b>, intercept eight engines before they reach the gate.</p>
+   <div class="gear"><b>1 &nbsp; Trebuchet</b><span>400 kg flaming boulder with a high arc</span>
+   <b>2 &nbsp; Bombard</b><span>Fast shot through up to three structures</span>
+   <b>3 &nbsp; Pitch volley</b><span>Seven burning barrels across a wide area</span>
+   <b>4 &nbsp; Powder mine</b><span>Delayed blast beneath the selected site</span></div>
+   <p><b>V</b> shows load and powder radii. Blue stones have spare capacity. Red stones are close to failure. <b>T</b> slows time, <b>L</b> changes the weather and <b>R</b> rebuilds.</p>
+   <button id="resume">Return to siege</button><small>Micky &nbsp; · &nbsp; v1.0</small>
+  </section>
+ </div>
+</div>
+<script src="three.min.js"></script>
+<script src="src/forms.js"></script>
+<script src="src/engines.js"></script>
+<script src="src/castle.js"></script>
+<script src="src/props.js"></script>
+<script src="src/render.js"></script>
+<script src="src/island.js"></script>
+<script src="src/structure.js"></script>
+<script src="src/timber.js"></script>
+<script src="src/game.js"></script>
+<script src="src/effects.js"></script>
+<script src="src/director.js"></script>
+<script src="src/icons.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/play.js"></script>
+<div id="micky-itch-cta" style="position:fixed;bottom:12px;right:12px;z-index:99999;display:flex;gap:6px;align-items:center;background:rgba(15,20,28,0.92);border:1px solid #ff6b35;border-radius:999px;padding:6px 12px;font:600 12px/1.2 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.45)"><a href="https://itch.io/s/234994/80-off-6-in-1-3d-physics-94-glb-models-bundle" target="_blank" rel="noopener" style="color:#ffb088;text-decoration:none">★ Get 3D Source & 94+ .GLB Bundle ($3.99) ↗</a><a href="https://lsk12345.github.io/tools/" style="color:#9fb0c7;text-decoration:none;margin-left:6px">All 3D Games</a><button onclick="this.parentElement.remove()" aria-label="Close" style="background:none;border:0;color:#7f8ea3;cursor:pointer;font-size:14px;padding:0 2px">×</button></div>
+</body></html>

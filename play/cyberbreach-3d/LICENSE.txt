@@ -1,0 +1,7 @@
+CYBERBREACH 3D
+Micky 3D Physics & .GLB Series
+
+Copyright © Micky. All rights reserved.
+
+This notice covers the original game, artwork, source and models by Micky.
+The bundled Three.js library, where included, has its own MIT license in THIRD_PARTY.txt.
